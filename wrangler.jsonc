@@ -1,5 +1,11 @@
 {
   "name": "oscarlogs",
+  "main": "src/index.js",
   "compatibility_date": "2026-08-31",
-  "assets": { "directory": "./" }
+  // Only files in ./public are served as static assets. Requests that don't
+  // match a file (e.g. /api/edge) are handled by the Worker in src/index.js.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
 }

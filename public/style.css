@@ -38,6 +38,36 @@ header h1 { font-size: 2.5rem; margin-bottom: 0.25rem; }
   font-weight: 600;
   text-decoration: none;
 }
+button.test-button { border: none; font: inherit; font-weight: 600; cursor: pointer; }
+button.test-button:disabled { opacity: 0.6; cursor: wait; }
+
+.project-card code {
+  background: #0f1115;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #f6821f;
+}
+
+/* --- Edge Request Inspector --- */
+.edge-result {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #0f1115;
+  border: 1px solid #2a2d35;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.edge-result[hidden] { display: none; }
+.edge-result dt { color: #9a9a9a; }
+.edge-result dd {
+  font-family: "SF Mono", Monaco, Consolas, monospace;
+  color: #e6e6e6;
+  word-break: break-all;
+}
 
 
 footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #2a2d35; font-size: 0.9rem; color: #9a9a9a; }

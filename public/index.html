@@ -20,6 +20,13 @@
     <section class="projects">
       <h2>Projects</h2>
       <div class="project-card">
+        <h3>Edge Request Inspector (Workers)</h3>
+        <p>This site now runs a Cloudflare Worker alongside its static files. The <code>/api/edge</code> route reads the <code>request.cf</code> object Cloudflare attaches to every request and returns which data center served you, your network, protocol, TLS version, and round-trip time — computed on the edge, per request.</p>
+        <button type="button" id="edge-btn" class="test-button">Inspect my request →</button>
+        <dl id="edge-result" class="edge-result" hidden></dl>
+      </div>
+
+      <div class="project-card">
         <h3>Cloudflare Zero Trust Lab Environment</h3>
         <p>Set up a personal domain on an Enterprise Cloudflare account, deployed a local origin server via Docker, and published it through Cloudflare Tunnel — no open ports, no public IP. Configured DNS, verified CDN/proxy behavior via request header inspection (Cf-Ray, Cf-Connecting-Ip), and worked through a Zero Trust Access default-deny policy to control exposure.</p>
       </div>
@@ -35,7 +42,51 @@
       <a href="https://www.linkedin.com/in/oal18/" target="_blank" rel="noopener">LinkedIn</a>
       <span class="dot">·</span>
       <span>Built and deployed via Cloudflare Workers</span>
+      <span class="dot">·</span>
+      <a href="https://github.com/OscarALaris/oscarlogs" target="_blank" rel="noopener">Source on GitHub</a>
     </footer>
   </main>
+
+  <script>
+    const LABELS = {
+      colo: "Data center",
+      country: "Country",
+      city: "City",
+      asn: "ASN",
+      asOrganization: "Network",
+      httpProtocol: "HTTP protocol",
+      tlsVersion: "TLS version",
+      clientTcpRttMs: "TCP round-trip (ms)",
+      rayId: "Ray ID",
+    };
+
+    const btn = document.getElementById("edge-btn");
+    const out = document.getElementById("edge-result");
+
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.textContent = "Inspecting…";
+      out.replaceChildren();
+      try {
+        const res = await fetch("/api/edge");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        for (const [key, label] of Object.entries(LABELS)) {
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = data[key] ?? "—";
+          out.append(dt, dd);
+        }
+      } catch (err) {
+        const dd = document.createElement("dd");
+        dd.textContent = `Couldn't reach /api/edge (${err.message}).`;
+        out.append(dd);
+      }
+      out.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Inspect again →";
+    });
+  </script>
 </body>
 </html>
